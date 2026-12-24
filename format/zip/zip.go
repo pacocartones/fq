@@ -447,7 +447,7 @@ func zipDecode(d *decode.D) any {
 							if ef.zip64ExtendedInformationPresent {
 								z64 := ef.zip64ExtendedInformation
 								// some writers have the sizes here only because the offset is too big
-								zip64Sizes = z64.compressedSize >= 0xffff_ffff || z64.uncompressedSize >= 0xffff_ffff
+								zip64Sizes = z64.compressedSizePresent || z64.uncompressedSizePresent
 								if z64.compressedSizePresent {
 									compressedSize = z64.compressedSize
 								}
